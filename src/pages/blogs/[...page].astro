@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { GetStaticPaths } from 'astro';
+import { getContent, type BlogPost } from '../../lib/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const { posts } = await getContent();
+  return paginate(posts, { pageSize: 6 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: import('astro').Page<BlogPost> };
+const { categories } = await getContent();
+// The isFirst category comes first (it carries the "All" button), then Z to A.
+const filters = [...categories].sort((a, b) => Number(b.isFirst) - Number(a.isFirst) || b.name.localeCompare(a.name));
+const title = page.currentPage > 1 ? `Blogs - Page ${page.currentPage} || Olipy Astro Theme` : 'Blogs || Olipy Astro Theme';
+---
+
+<BaseLayout title={title} ixPage="699d9c808a3b8de80e1cdcfb">
+    <div class="blog-section">
+        <div class="w-layout-blockcontainer main-container w-container">
+          <div class="blog-section-contents">
+            <div class="section-header-block flex-space-between center">
+              <div class="header-block width-28rem">
+                <h1 class="display-header">All Stories in One Place</h1>
+              </div>
+              <div class="summery-block width-15rem">
+                <p class="paragraph-text">Discover thoughts, tips, and ideas, freshly written for curious minds.</p>
+              </div>
+            </div>
+            <div class="blog-catagories-wrapper">
+              <div data-w-id="d3b87c68-baff-51d0-8e48-8e64b78d2e21" style="-webkit-transform:translate3d(0, 30%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 30%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 30%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 30%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-catagoris-collection w-dyn-list">
+                {filters.length > 0 ? (
+                  <div role="list" class="blog-catagories-list w-dyn-items">
+                    {filters.map((c) => (
+                      <div role="listitem" class="blog-catagories-item w-dyn-item">{c.isFirst && (
+                      <a href="/blogs" aria-current="page" class="catagoris-link-block w-inline-block w--current"><div class="button-text">All</div></a>
+                      )}
+                      <a href={`/catagories/${c.slug}`} class="catagoris-link-block w-inline-block"><div class="button-text">{c.name}</div></a></div>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="w-dyn-empty"><div>No items found.</div></div>
+                )}
+              </div>
+            </div>
+            <div class="blog-collection w-dyn-list">
+              {page.data.length > 0 ? (
+                <div role="list" class="blog-list w-dyn-items">
+                  {page.data.map((p) => (
+                    <div role="listitem" class="blog-collection-item w-dyn-item"><div class="blog-card"><div class="blog-card-content"><a href={`/blogs/${p.slug}`} class="blog-image-block w-inline-block"><img src={p.image?.src} srcset={p.image?.srcset} sizes={p.image?.sizes} loading="lazy" alt="Blog Image" class="blog-image"></a><div class="blog-text-content"><div class="blog-info-block"><div class="paragraph-sm opacity-70">{p.category?.name}</div><div aria-label="blog-card-circle" class="blog-card-circle w-embed"><svg width="100%" height="100%" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="3" r="3" fill="currentColor"></circle></svg></div><div class="paragraph-sm opacity-70">{p.readTime}</div></div><div class="blog-header-block"><a href={`/blogs/${p.slug}`} class="link-header w-inline-block"><div class="header-block width-26rem"><div class="header-md-text">{p.title}</div></div></a><a href={`/blogs/${p.slug}`} class="blog-link-block w-inline-block"><div class="link-text opacity-70">Read Article</div><div aria-label="link-arrow" class="link-arrow w-embed"><svg width="100%" height="100%" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99817 0.322144C7.99817 0.322144 9.92347 3.24721 11.4974 4.8211C13.0713 6.39499 15.9963 8.3203 15.9963 8.3203M15.9963 8.3203H1.67014e-05M15.9963 8.3203C15.9963 8.3203 13.0713 10.2456 11.4974 11.8195C9.92347 13.3934 7.99817 16.3184 7.99817 16.3184" stroke="currentColor" stroke-width="1.17188"></path></svg></div><div class="link-liner"></div></a></div></div></div></div></div>
+                  ))}
+                </div>
+              ) : (
+                <div class="w-dyn-empty"><div>No items found.</div></div>
+              )}
+              <div role="navigation" aria-label="List" class="w-pagination-wrapper blog-pagination">{page.url.prev && (<a href={page.url.prev} aria-label="Previous Page" class="w-pagination-previous blog-pagination-button"><div class="arrow-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.06396 16.3184C9.06396 16.3184 7.13866 13.3933 5.56477 11.8194C3.99088 10.2455 1.06581 8.32021 1.06581 8.32021M1.06581 8.32021L17.0621 8.32021M1.06581 8.32021C1.06581 8.32021 3.99088 6.39491 5.56477 4.82102C7.13866 3.24713 9.06396 0.322055 9.06396 0.322055" stroke="#022997" stroke-width="1.17188"></path></svg></div></a>)}{page.url.next && (<a href={page.url.next} aria-label="Next Page" class="w-pagination-next blog-pagination-button"><div aria-label="blog-arrow-icon" class="blog-arrow-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99817 0.322266C7.99817 0.322266 9.92347 3.24734 11.4974 4.82123C13.0713 6.39512 15.9963 8.32042 15.9963 8.32042M15.9963 8.32042H1.67014e-05M15.9963 8.32042C15.9963 8.32042 13.0713 10.2457 11.4974 11.8196C9.92347 13.3935 7.99817 16.3186 7.99817 16.3186" stroke="currentColor" stroke-width="1.17188"></path></svg></div></a>)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+</BaseLayout>

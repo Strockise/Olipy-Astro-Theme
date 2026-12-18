@@ -1,0 +1,53 @@
+---
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => path === href;
+---
+
+<section class="sticky-nav">
+    <div class="navbar">
+      <div class="nav-content">
+        <div class="nav-top-content">
+          <div class="nav-brand-content">
+            <a href="/" class:list={['brand-link w-inline-block', { 'w--current': isCurrent('/') }]} aria-current={isCurrent('/') ? 'page' : undefined}><img width="115" loading="lazy" alt="brand logo" src="/images/brand.svg" class="brand-image"></a>
+          </div>
+          <div class="nav-main-content">
+            <a href="/" class:list={['nav-link-block w-inline-block', { 'w--current': isCurrent('/') }]} aria-current={isCurrent('/') ? 'page' : undefined}>
+              <div class="link-text">home</div>
+            </a>
+            <a href="/blogs" class:list={['nav-link-block w-inline-block', { 'w--current': isCurrent('/blogs') }]} aria-current={isCurrent('/blogs') ? 'page' : undefined}>
+              <div class="link-text">Blogs</div>
+            </a>
+            <a href="/catagory" class:list={['nav-link-block w-inline-block', { 'w--current': isCurrent('/catagory') }]} aria-current={isCurrent('/catagory') ? 'page' : undefined}>
+              <div class="link-text">Category</div>
+            </a>
+            <a href="/authors" class:list={['nav-link-block w-inline-block', { 'w--current': isCurrent('/authors') }]} aria-current={isCurrent('/authors') ? 'page' : undefined}>
+              <div class="link-text">Authors</div>
+            </a>
+            <a href="/storytale" class:list={['nav-link-block w-inline-block', { 'w--current': isCurrent('/storytale') }]} aria-current={isCurrent('/storytale') ? 'page' : undefined}>
+              <div class="link-text">Tell your story</div>
+            </a>
+          </div>
+        </div>
+        <div class="nav-bottom-content">
+          <div class="mail-block">
+            <a href="mailto:hello@example.com" class="link-text-block w-inline-block">
+              <div class="paragraph-large font-secondary weight-medium">hello@example.com</div>
+            </a>
+          </div>
+          <div class="nav-button-block">
+            <a href="/contact" class:list={['primary-button nav w-inline-block', { 'w--current': isCurrent('/contact') }]} aria-current={isCurrent('/contact') ? 'page' : undefined}>
+              <div class="button-text">Contact us</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-w-id="a01b6535-1693-5d62-f42d-c8217e2482ce" class="nav-sm">
+      <a href="/" class:list={['brand-link-sm w-inline-block', { 'w--current': isCurrent('/') }]} aria-current={isCurrent('/') ? 'page' : undefined}><img width="115" loading="lazy" alt="brand logo" src="/images/brand.svg" class="brand-image-sm"></a>
+      <div data-w-id="c47710ee-db9d-cee3-a966-2a8a2a5802d2" class="nav-menu-block">
+        <div class="nav-menu-liner is-one"></div>
+        <div class="nav-menu-liner is-two"></div>
+        <div class="nav-menu-liner is-three"></div>
+      </div>
+    </div>
+  </section>

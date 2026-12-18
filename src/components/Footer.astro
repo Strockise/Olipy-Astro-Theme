@@ -1,0 +1,102 @@
+---
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => path === href;
+---
+
+<section data-w-id="984e161f-4197-c36d-c1a9-05f1ee579496" class="footer overflow-none">
+    <div class="w-layout-blockcontainer main-container releative w-container">
+      <div class="footer-content-block">
+        <div class="footer-top-content">
+          <div class="section-header-block flex-space-between">
+            <div class="header-block width-22rem">
+              <h2 class="section-header">Stay Updated with Olipy</h2>
+            </div>
+            <div class="footer-form-wrapper">
+              <div class="summery-block width-18-sm">
+                <p class="paragraph-text opacity-70">Subscribe to receive our latest posts and featured reads.</p>
+              </div>
+              <div data-w-id="984e161f-4197-c36d-c1a9-05f1ee5794a2" class="footer-form-block w-form">
+                <form id="wf-form-footer-form" name="wf-form-footer-form" data-name="footer-form" method="post" class="footer-form">
+                  <div class="footer-form-field-wrap"><input class="footer-form-field w-input" maxlength="256" name="newsleeter" data-name="newsleeter" placeholder="Enter your email address" type="text" id="footer-field"><input class="footer-form-field sm w-node-b49cbf43-d420-f938-1fcf-ddc85d72623a-ee579496 w-input" maxlength="256" name="name" data-name="Name" placeholder="Enter your email" type="text" id="footer-field-sm"></div><input type="submit" data-wait="Please wait..." class="form-button footer w-button" value="Subscribe">
+                </form>
+                <div class="success-message w-form-done">
+                  <div>Thank you! Your submission has been received!</div>
+                </div>
+                <div class="error-message w-form-fail">
+                  <div>Oops! Something went wrong while submitting the form.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-w-id="984e161f-4197-c36d-c1a9-05f1ee5794ac" class="footer-links-wrapper">
+          <div class="footer-links-item">
+            <a href="/" class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent('/') }]} aria-current={isCurrent('/') ? 'page' : undefined}>
+              <div class="link-text">Home</div>
+            </a>
+            <a href="/blogs" class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent('/blogs') }]} aria-current={isCurrent('/blogs') ? 'page' : undefined}>
+              <div class="link-text">Blog</div>
+            </a>
+            <a href="/catagory" class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent('/catagory') }]} aria-current={isCurrent('/catagory') ? 'page' : undefined}>
+              <div class="link-text">Category</div>
+            </a>
+          </div>
+          <div class="footer-links-item">
+            <a href="/authors" class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent('/authors') }]} aria-current={isCurrent('/authors') ? 'page' : undefined}>
+              <div class="link-text">Authors</div>
+            </a>
+            <a href="/contact" class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent('/contact') }]} aria-current={isCurrent('/contact') ? 'page' : undefined}>
+              <div class="link-text">Contact</div>
+            </a>
+            <a href="/storytale" class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent('/storytale') }]} aria-current={isCurrent('/storytale') ? 'page' : undefined}>
+              <div class="link-text">Tell your story</div>
+            </a>
+          </div>
+          <div class="footer-links-item">
+            <a href="/blogs/how-daily-sports-improve-both-body-and-mind" class="footer-link-block w-inline-block">
+              <div class="link-text">Blog single</div>
+            </a>
+            <a href="/catagories/business" class="footer-link-block w-inline-block">
+              <div class="link-text">Category single</div>
+            </a>
+          </div>
+          <div class="footer-links-item">
+            <a href="/authors/alex-rivera" class="footer-link-block w-inline-block">
+              <div class="link-text">Authors single</div>
+            </a>
+            <a href="/404" class:list={['footer-link-block w-inline-block', { 'w--current': isCurrent('/404') }]} aria-current={isCurrent('/404') ? 'page' : undefined}>
+              <div class="link-text">404</div>
+            </a>
+          </div>
+        </div>
+        <div class="footer-bottom-content">
+          <div data-w-id="984e161f-4197-c36d-c1a9-05f1ee5794dc" class="footer-community-wrapper">
+            <a href="https://instagram.com" target="_blank" class="footer-link-block w-inline-block">
+              <div class="link-text-sm">Instagram</div>
+            </a>
+            <a href="https://x.com" class="footer-link-block w-inline-block">
+              <div class="link-text-sm">Twitter</div>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="footer-link-block w-inline-block">
+              <div class="link-text-sm">Linkedin</div>
+            </a>
+            <a href="https://medium.com" target="_blank" class="footer-link-block w-inline-block">
+              <div class="link-text-sm">Medium</div>
+            </a>
+          </div>
+          <div data-w-id="984e161f-4197-c36d-c1a9-05f1ee5794e9" class="footer-license-wrapper">
+            <div class="footer-license-text">© 2025 - Developed by <a href="#" class="link-span">Glimix Studio</a> - Powered by <a href="https://astro.build" target="_blank" class="link-span">Astro</a>
+            </div>
+          </div>
+        </div>
+        <div data-w-id="984e161f-4197-c36d-c1a9-05f1ee5794f1" class="footer-brand-block">
+          <div class="footer-brand-item one"><img loading="lazy" src="/images/footer-brand-circle.svg" alt="footer brand circle" class="footer-brand-image"><img loading="lazy" src="/images/footer-brand-star.svg" alt="footer brand star" class="footer-brand-star one"></div>
+          <div class="footer-brand-item two"><img loading="lazy" src="/images/footer-brand-circle.svg" alt="footer brand circle" class="footer-brand-image"><img loading="lazy" src="/images/footer-brand-star.svg" alt="footer brand star" class="footer-brand-star two"></div>
+          <div class="footer-brand-item three"><img loading="lazy" src="/images/footer-brand-circle.svg" alt="footer brand circle" class="footer-brand-image"><img loading="lazy" src="/images/footer-brand-star.svg" alt="footer brand star" class="footer-brand-star three"></div>
+          <div class="footer-brand-item four"><img loading="lazy" src="/images/footer-brand-circle.svg" alt="footer brand circle" class="footer-brand-image"><img loading="lazy" src="/images/footer-brand-star.svg" alt="footer brand star" class="footer-brand-star four"></div>
+          <div class="footer-brand-item five"><img loading="lazy" src="/images/footer-brand-circle.svg" alt="footer brand circle" class="footer-brand-image"><img loading="lazy" src="/images/footer-brand-star.svg" alt="footer brand star" class="footer-brand-star five"></div>
+          <div class="footer-brand-item six"><img loading="lazy" src="/images/footer-brand-circle.svg" alt="footer brand circle" class="footer-brand-image"><img loading="lazy" src="/images/footer-brand-star.svg" alt="footer brand star" class="footer-brand-star six"></div>
+        </div>
+      </div>
+    </div>
+  </section>

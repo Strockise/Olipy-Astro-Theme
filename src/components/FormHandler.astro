@@ -1,0 +1,58 @@
+---
+// Handles every form on the site (newsletter, contact, "Tell your story").
+// Set PUBLIC_FORM_ENDPOINT to any service that accepts a POST with form data
+// (Formspree, Basin, Getform, your own API...). Without it the forms run in
+// demo mode and only show the success message.
+---
+
+<script>
+  const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
+
+  document.querySelectorAll<HTMLFormElement>('.w-form form').forEach((form) => {
+    const wrapper = form.closest('.w-form');
+    const done = wrapper?.querySelector<HTMLElement>(':scope > .w-form-done');
+    const fail = wrapper?.querySelector<HTMLElement>(':scope > .w-form-fail');
+    const button = form.querySelector<HTMLInputElement>('input[type="submit"]');
+    if (endpoint) form.action = endpoint;
+
+    const finish = (success: boolean) => {
+      form.style.display = success ? 'none' : '';
+      if (done) done.style.display = success ? 'block' : 'none';
+      if (fail) fail.style.display = success ? 'none' : 'block';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      // The template's original handler only works on its original host: stop it.
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const label = button?.value ?? '';
+      if (button) {
+        button.disabled = true;
+        button.value = button.dataset.wait || label;
+      }
+
+      let success = true;
+      if (endpoint) {
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          success = response.ok;
+        } catch {
+          success = false;
+        }
+      } else {
+        console.info('[forms] PUBLIC_FORM_ENDPOINT is not set; running in demo mode.');
+      }
+
+      if (button) {
+        button.disabled = false;
+        button.value = label;
+      }
+      finish(success);
+    });
+  });
+</script>

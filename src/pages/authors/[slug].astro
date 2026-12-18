@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { GetStaticPaths } from 'astro';
+import { getContent, postsByAuthor, type Author, type BlogPost } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const { posts, authors } = await getContent();
+  return authors.map((author) => ({ params: { slug: author.slug }, props: { author, posts: postsByAuthor(posts, author.slug) } }));
+}) satisfies GetStaticPaths;
+
+const { author, posts } = Astro.props as { author: Author; posts: BlogPost[] };
+---
+
+<BaseLayout title={`${author.name} || Olipy Astro Theme`} description={author.bio || undefined} ixPage="699cf44fe421220a8ad0e86f">
+    <section class="author-details-section">
+        <div class="w-layout-blockcontainer main-container w-container">
+          <div class="author-details-contents">
+            <div class="author-details-header">
+              <div data-w-id="890b8743-4681-d813-5337-fc3afacca8fc" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="author-details-image-block"><img src={author.image?.src} srcset={author.image?.srcset} sizes={author.image?.sizes} loading="lazy" alt={author.image?.alt ?? ''} class="author-details-image"></div>
+              <div class="author-details-main">
+                <div class="author-main-texts">
+                  <div class="header-block">
+                    <h1 class="display-header">{author.name}</h1>
+                  </div>
+                  <div class="summery-block top-margin">
+                    <p class="paragraph-text opacity-70">{author.bio}</p>
+                  </div>
+                </div>
+                <div data-w-id="a28a3e5b-606c-cd4a-819b-448f080bde16" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="author-details-community-block">
+                  <div class="paragraph-text">Social media</div>
+                  <div class="author-details-community-links">
+                    <a href={author.socials.twitter ?? '#'} target="_blank" class="main-community-link w-inline-block">
+                      <div aria-label="contact-communtiy-icon" class="contact-communtiy-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M15.743 0H18.7952L12.1285 7.21556L20 17H13.8153L8.99598 11.0689L3.45382 17H0.401606L7.5502 9.29333L0 0H6.34538L10.7229 5.44L15.743 0ZM14.6586 15.2622H16.3454L5.42169 1.62444H3.5743L14.6586 15.2622Z" fill="currentColor"></path>
+                        </svg></div>
+                    </a>
+                    <a href={author.socials.facebook ?? '#'} target="_blank" class="main-community-link w-inline-block">
+                      <div aria-label="contact-communtiy-icon" class="contact-communtiy-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 10 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9.34475 10.6068L9.86301 7.19417H6.621V4.97959C6.621 4.04596 7.07386 3.13592 8.52598 3.13592H10V0.230583C10 0.230583 8.66226 0 7.38333 0C4.7132 0 2.96804 1.63437 2.96804 4.5932V7.19417H0V10.6068H2.96804V18.8566C3.56317 18.9509 4.17315 19 4.79452 19C5.41589 19 6.02587 18.9509 6.621 18.8566V10.6068H9.34475Z" fill="currentColor"></path>
+                        </svg></div>
+                    </a>
+                    <a href={author.socials.instagram ?? '#'} target="_blank" class="main-community-link w-inline-block">
+                      <div aria-label="contact-communtiy-icon" class="contact-communtiy-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                          <path d="M16.5 12C16.5 14.4853 14.4853 16.5 12 16.5C9.51472 16.5 7.5 14.4853 7.5 12C7.5 9.51472 9.51472 7.5 12 7.5C14.4853 7.5 16.5 9.51472 16.5 12Z" stroke="currentColor" stroke-width="1.5"></path>
+                          <path d="M17.509 6.5H17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg></div>
+                    </a>
+                    <a href={author.socials.linkedin ?? '#'} target="_blank" class="main-community-link w-inline-block">
+                      <div aria-label="contact-communtiy-icon" class="contact-communtiy-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M11.0387 11.1304V18.5963H6.87109V5.50541H10.8342V7.90882H10.979C11.2688 7.10769 11.7631 6.47985 12.462 6.0253C13.1609 5.56507 13.9933 5.33496 14.9592 5.33496C15.8796 5.33496 16.6779 5.54235 17.354 5.95712C18.0359 6.36621 18.5643 6.94007 18.9393 7.67871C19.32 8.41167 19.5075 9.26962 19.5018 10.2526V18.5963H15.3342V11.0708C15.3398 10.3435 15.1552 9.7753 14.7802 9.36621C14.4109 8.95712 13.8967 8.75257 13.2376 8.75257C12.8001 8.75257 12.4137 8.84917 12.0785 9.04235C11.7489 9.22985 11.4933 9.49973 11.3114 9.85201C11.1353 10.2043 11.0444 10.6304 11.0387 11.1304Z" fill="currentColor"></path>
+                          <path d="M0.0511364 18.5966V5.50568H4.21875V18.5966H0.0511364ZM2.1392 3.98011C1.55398 3.98011 1.05114 3.78693 0.630682 3.40057C0.210227 3.00852 0 2.53693 0 1.9858C0 1.44034 0.210227 0.974432 0.630682 0.588069C1.05114 0.196023 1.55398 0 2.1392 0C2.73011 0 3.23295 0.196023 3.64773 0.588069C4.06818 0.974432 4.27841 1.44034 4.27841 1.9858C4.27841 2.53693 4.06818 3.00852 3.64773 3.40057C3.23295 3.78693 2.73011 3.98011 2.1392 3.98011Z" fill="currentColor"></path>
+                        </svg></div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div data-w-id="84033a1d-8809-dc8d-3377-978467bff3e0" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="author-details-card">
+              <div class="author-details-card-content">
+                <div class="author-details-card-main">
+                  <div class="author-details-card-item">
+                    <div class="paragraph-sm">Articles Published:</div>
+                    <div class="text-sm">{author.articlesPublished}</div>
+                  </div>
+                  <div class="author-details-card-item">
+                    <div class="paragraph-sm">Monthly Readers:</div>
+                    <div class="text-sm">{author.monthlyReaders}</div>
+                  </div>
+                  <div class="author-details-card-item">
+                    <div class="paragraph-sm">Categories Covered:</div>
+                    <div class="text-sm">{String(author.categories.length).padStart(2, '0')}</div>
+                  </div>
+                </div>
+                <div class="author-catagory-collection w-dyn-list">
+                  {author.categories.length > 0 ? (
+                    <div role="list" class="author-catagory-list w-dyn-items">
+                      {author.categories.map((c) => (
+                        <div role="listitem" class="author-catagory-item w-dyn-item"><div class="author-catagory-block"><div class="paragraph-large">{c.name}</div></div></div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div class="w-dyn-empty"><div>No items found.</div></div>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div class="author-blogs">
+              <div class="section-header-block flex-horizontal-center">
+                <div class="header-block">
+                  <h2 class="section-header">Articles</h2>
+                </div>
+              </div>
+              <div class="author-blog-collection w-dyn-list">
+                {posts.length > 0 ? (
+                  <div role="list" class="author-blog-list w-dyn-items">
+                    {posts.map((p) => (
+                      <div role="listitem" class="author-blog-item w-dyn-item"><div class="blog-card"><div class="blog-card-content"><a href={`/blogs/${p.slug}`} class="blog-image-block w-inline-block"><img src={p.image?.src} srcset={p.image?.srcset} sizes={p.image?.sizes} loading="lazy" alt="Blog Image" class="blog-image"></a><div class="blog-text-content"><div class="blog-info-block"><div class="paragraph-sm opacity-70">{p.category?.name}</div><div class="blog-card-circle w-embed"><svg width="100%" height="100%" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="3" r="3" fill="currentColor"></circle></svg></div><div class="paragraph-sm opacity-70">{p.readTime}</div></div><div class="blog-header-block"><a href={`/blogs/${p.slug}`} class="link-header w-inline-block"><div class="header-block width-26rem"><h3 class="header-sm">{p.title}</h3></div></a><a href={`/blogs/${p.slug}`} class="blog-link-block w-inline-block"><div class="link-text opacity-70">Read Article</div><div class="link-arrow w-embed"><svg width="100%" height="100%" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99817 0.322144C7.99817 0.322144 9.92347 3.24721 11.4974 4.8211C13.0713 6.39499 15.9963 8.3203 15.9963 8.3203M15.9963 8.3203H1.67014e-05M15.9963 8.3203C15.9963 8.3203 13.0713 10.2456 11.4974 11.8195C9.92347 13.3934 7.99817 16.3184 7.99817 16.3184" stroke="currentColor" stroke-width="1.17188"></path></svg></div><div class="link-liner"></div></a></div></div></div></div></div>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="w-dyn-empty"><div>No items found.</div></div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+</BaseLayout>

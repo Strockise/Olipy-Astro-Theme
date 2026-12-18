@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContent } from '../lib/content';
+
+const { posts, authors, categories: allCategories } = await getContent();
+// "Trending" shows featured posts; the large card shows the post marked as latest preview.
+const trending = posts.filter((p) => p.isFeatured);
+const preview = posts.filter((p) => p.isLatestPreview).slice(0, 1);
+const latest = posts.filter((p) => !p.isLatestPreview).slice(0, 4);
+const categories = allCategories.filter((c) => c.isPopular);
+---
+
+<BaseLayout title="Olipy - Astro Blog Theme" ixPage="699a4962006fb560ddbd9c1c" preloader>
+  <style is:inline slot="head">@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id="ce5291b9-01cb-c75c-1c6b-8f26ddec3994"] {-webkit-transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="ce5291b9-01cb-c75c-1c6b-8f26ddec3993"] {filter: saturate(0%);}}</style>
+    <div class="hero-section">
+                  <div class="w-layout-blockcontainer main-container w-container">
+                    <div class="hero-content-block">
+                      <div class="section-header-block flex-space-between">
+                        <div class="header-block width-36rem">
+                          <h1 class="display-header-preload">Learn Something New Every Day</h1>
+                        </div>
+                        <div class="header-side-content width-15rem">
+                          <div class="summery-block">
+                            <p class="paragrap-text-preload">Read the latest posts, tips, and ideas from creators around the world.</p>
+                          </div>
+                          <div class="button-block-preload">
+                            <a data-wf--primary-button--variant="light" data-w-id="f1820c54-2734-3b43-82a4-5ee381f476dd" href="/contact" class="primary-button w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3 w-inline-block">
+                              <div class="div-hide w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3">
+                                <div class="button-text">Subscribe</div>
+                                <div class="button-text-animate">Subscribe</div>
+                              </div>
+                              <div class="button-bg w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3"></div>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hero-images-wrap">
+                    <div class="hero-image-block one"><img src="/images/hero-image-2.webp" loading="eager" sizes="(max-width: 479px) 50vw, (max-width: 991px) 33vw, (max-width: 1439px) 25vw, 26vw" srcset="/images/Rectangle-11-1-p-500.webp 500w, /images/hero-image-2.webp 506w" alt="hero image 2" class="hero-image"></div>
+                    <div class="hero-image-block two"><img src="/images/hero-image-1.webp" loading="eager" sizes="(max-width: 479px) 50vw, (max-width: 991px) 33vw, (max-width: 1439px) 25vw, 26vw" srcset="/images/Rectangle-10-1-p-500.webp 500w, /images/hero-image-1.webp 508w" alt="hero image 1" class="hero-image"></div>
+                    <div id="w-node-_8ccbc8af-440e-5e28-d17e-7ac7d4324eb3-ddbd9c1c" class="hero-image-block three"><img src="/images/hero-image-3.webp" loading="eager" sizes="(max-width: 479px) 100vw, (max-width: 991px) 33vw, (max-width: 1439px) 25vw, 26vw" srcset="/images/Rectangle-9-1-p-500.webp 500w, /images/hero-image-3.webp 506w" alt="hero image 3" class="hero-image"></div>
+                  </div>
+                </div>
+                <div class="marquee overflow-none">
+                  <div class="marquee-content-wrapper">
+                    <div data-w-id="d5eaf393-9fc2-cac4-98ce-a9d0ced44275" class="marquee-content-block">
+                      <div class="marquee-items">
+                        <div class="marquee-item-block">
+                          <div class="marquee-text">Share Your Voice with the World</div>
+                        </div>
+                        <div class="marquee-item-block"><img src="/images/star.svg" loading="lazy" alt="star icon
+      " class="marquee-icon"></div>
+                        <div class="marquee-item-block">
+                          <div class="marquee-text">Share Your Voice with the World</div>
+                        </div>
+                        <div class="marquee-item-block"><img src="/images/star.svg" loading="lazy" alt="star icon
+      " class="marquee-icon"></div>
+                      </div>
+                      <div class="marquee-items">
+                        <div class="marquee-item-block">
+                          <div class="marquee-text">Share Your Voice with the World</div>
+                        </div>
+                        <div class="marquee-item-block"><img src="/images/star.svg" loading="lazy" alt="star icon
+      " class="marquee-icon"></div>
+                        <div class="marquee-item-block">
+                          <div class="marquee-text">Share Your Voice with the World</div>
+                        </div>
+                        <div class="marquee-item-block"><img src="/images/star.svg" loading="lazy" alt="star icon
+      " class="marquee-icon"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="trend-blog-section">
+                  <div class="w-layout-blockcontainer main-container w-container">
+                    <div class="trend-blog-contents">
+                      <div class="section-header-block flex-space-between center">
+                        <div class="header-block width-36rem">
+                          <h2 class="section-header">Trending Now</h2>
+                        </div>
+                        <div class="button-block">
+                          <a data-wf--primary-button--variant="light" data-w-id="f1820c54-2734-3b43-82a4-5ee381f476dd" href="/blogs" class="primary-button w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3 w-inline-block">
+                            <div class="div-hide w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3">
+                              <div class="button-text">View All Blogs</div>
+                              <div class="button-text-animate">View All Blogs</div>
+                            </div>
+                            <div class="button-bg w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="trend-blog-cms w-dyn-list">
+                        {trending.length > 0 ? (
+                          <div role="list" class="trend-blog-list w-dyn-items">
+                            {trending.map((p) => (
+                              <div role="listitem" class="trend-blog-item w-dyn-item"><div class="blog-card"><div class="blog-card-content"><a aria-label="blog-image-block" href={`/blogs/${p.slug}`} class="blog-image-block w-inline-block"><img src={p.image?.src} srcset={p.image?.srcset} sizes={p.image?.sizes} loading="lazy" alt={p.image?.alt ?? ''} class="blog-image"></a><div class="blog-text-content"><div class="blog-info-block"><div class="paragraph-sm opacity-70">{p.category?.name}</div><div aria-label="blog-card-circle" class="blog-card-circle w-embed"><svg width="100%" height="100%" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="3" r="3" fill="currentColor"></circle></svg></div><div class="paragraph-sm opacity-70">{p.readTime}</div></div><div class="blog-header-block"><a aria-label="link-header" href={`/blogs/${p.slug}`} class="link-header w-inline-block"><div class="header-block width-20rem"><div class="text-sm">{p.title}</div></div></a></div></div></div></div></div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div class="w-dyn-empty"><div>No items found.</div></div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="catgory-section">
+                  <div class="w-layout-blockcontainer main-container w-container">
+                    <div class="section-header-block flex-horizontal-center">
+                      <div class="header-block">
+                        <h2 class="section-header">Popular category</h2>
+                      </div>
+                    </div>
+                    <div class="catagory-cms-block w-dyn-list">
+                      {categories.length > 0 ? (
+                        <div role="list" class="catagory-cms-list w-dyn-items">
+                          {categories.map((c) => (
+                            <div role="listitem" class="catagory-cms-item w-dyn-item"><a data-w-id="461319eb-a40b-6aea-439d-65bd1c53dca6" href={`/catagories/${c.slug}`} class="catagory-card-block w-inline-block"><div class="catagory-card-content"><div class="card-header-block"><h3 class="header-sm">{c.name}</h3><div class="paragraph-text opacity-70">{c.description}</div></div></div><div class="catagory-card-button-block"><div class="catagory-card-button"><div class="div-hide"><div aria-label="arrow-icon" class="arrow-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.5C12 0.5 14.7234 4.63763 16.9497 6.86396C19.1761 9.09029 23.3137 11.8137 23.3137 11.8137M23.3137 11.8137H0.686292M23.3137 11.8137C23.3137 11.8137 19.1761 14.5371 16.9497 16.7635C14.7234 18.9898 12 23.1274 12 23.1274" stroke="#364908" stroke-width="1.5"></path></svg></div><div aria-label="arrow-icon-aniamate" class="arrow-icon-aniamate w-embed"><svg width="100%" height="100%" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 0.5C12 0.5 14.7234 4.63763 16.9497 6.86396C19.1761 9.09029 23.3137 11.8137 23.3137 11.8137M23.3137 11.8137H0.686292M23.3137 11.8137C23.3137 11.8137 19.1761 14.5371 16.9497 16.7635C14.7234 18.9898 12 23.1274 12 23.1274" stroke="currentColor" stroke-width="1.5"></path></svg></div></div></div></div></a></div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div class="w-dyn-empty"><div>No items found.</div></div>
+                      )}
+                    </div>
+                    <div class="button-block margin-large align-center">
+                      <a data-wf--primary-button--variant="light" data-w-id="f1820c54-2734-3b43-82a4-5ee381f476dd" href="/catagory" class="primary-button w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3 w-inline-block">
+                        <div class="div-hide w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3">
+                          <div class="button-text">See all category</div>
+                          <div class="button-text-animate">See all category</div>
+                        </div>
+                        <div class="button-bg w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3"></div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="authors-section overflow-none">
+                  <div class="w-layout-blockcontainer main-container w-container">
+                    <div class="authors-content-block">
+                      <div class="section-header-block flex-space-between center">
+                        <div class="header-block">
+                          <h2 class="section-header">Meet the Writers</h2>
+                        </div>
+                        <div class="button-block">
+                          <a data-wf--primary-button--variant="light" data-w-id="f1820c54-2734-3b43-82a4-5ee381f476dd" href="/authors" class="primary-button w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3 w-inline-block">
+                            <div class="div-hide w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3">
+                              <div class="button-text">See all Writers</div>
+                              <div class="button-text-animate">See all Writers</div>
+                            </div>
+                            <div class="button-bg w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3"></div>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="aruthor-loop-wrapper">
+                    <div data-w-id="9064ba80-166b-15d5-2540-5b82a836a473" class="author-loop-block">
+                      <div class="authors-card-loop">
+                        <div class="authors-loop-collection w-dyn-list">
+                          {authors.length > 0 ? (
+                            <div role="list" class="authors-loop-list w-dyn-items">
+                              {authors.map((a) => (
+                                <div role="listitem" class="authors-card-item w-dyn-item"><div data-w-id="ce5291b9-01cb-c75c-1c6b-8f26ddec3991" class="author-card"><a href={`/authors/${a.slug}`} class="author-card-content w-inline-block"><img src={a.image?.src} srcset={a.image?.srcset} sizes={a.image?.sizes} width="575" data-w-id="ce5291b9-01cb-c75c-1c6b-8f26ddec3993" alt="Team Card Image" loading="lazy" class="author-card-image"></a><div data-w-id="ce5291b9-01cb-c75c-1c6b-8f26ddec3994" class="author-info-card"><div class="author-info-block"><div class="author-card-header">{a.name}</div><div class="paragraph-sm opacity-70">{a.designation}</div></div><div class="author-community-block"><a href={a.socials.linkedin ?? '#'} class="author-community-link w-inline-block"><div aria-label="team-community-icon" class="author-community-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.0387 11.1304V18.5963H6.87109V5.50541H10.8342V7.90882H10.979C11.2688 7.10769 11.7631 6.47985 12.462 6.0253C13.1609 5.56507 13.9933 5.33496 14.9592 5.33496C15.8796 5.33496 16.6779 5.54235 17.354 5.95712C18.0359 6.36621 18.5643 6.94007 18.9393 7.67871C19.32 8.41167 19.5075 9.26962 19.5018 10.2526V18.5963H15.3342V11.0708C15.3398 10.3435 15.1552 9.7753 14.7802 9.36621C14.4109 8.95712 13.8967 8.75257 13.2376 8.75257C12.8001 8.75257 12.4137 8.84917 12.0785 9.04235C11.7489 9.22985 11.4933 9.49973 11.3114 9.85201C11.1353 10.2043 11.0444 10.6304 11.0387 11.1304Z" fill="currentColor"></path><path d="M0.0511364 18.5966V5.50568H4.21875V18.5966H0.0511364ZM2.1392 3.98011C1.55398 3.98011 1.05114 3.78693 0.630682 3.40057C0.210227 3.00852 0 2.53693 0 1.9858C0 1.44034 0.210227 0.974432 0.630682 0.588069C1.05114 0.196023 1.55398 0 2.1392 0C2.73011 0 3.23295 0.196023 3.64773 0.588069C4.06818 0.974432 4.27841 1.44034 4.27841 1.9858C4.27841 2.53693 4.06818 3.00852 3.64773 3.40057C3.23295 3.78693 2.73011 3.98011 2.1392 3.98011Z" fill="currentColor"></path></svg></div></a><a href={a.socials.instagram ?? '#'} class="author-community-link w-inline-block"><div aria-label="team-community-icon" class="author-community-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.44432 0.0769316C5.27391 0.132152 4.47464 0.318933 3.77592 0.593493C3.05277 0.875314 2.43984 1.2535 1.83 1.86554C1.22015 2.47758 0.844606 3.09094 0.564764 3.81518C0.293941 4.51545 0.110459 5.31537 0.0587584 6.48643C0.00705792 7.6575 -0.00438221 8.03392 0.00133785 11.0211C0.00705791 14.0083 0.020258 14.3827 0.0770186 15.5562C0.132899 16.7264 0.319021 17.5254 0.593584 18.2244C0.875847 18.9475 1.25359 19.5602 1.86586 20.1703C2.47812 20.7803 3.09105 21.155 3.81706 21.4353C4.51666 21.7056 5.31681 21.89 6.48766 21.9413C7.65852 21.9925 8.03538 22.0044 11.0217 21.9987C14.008 21.993 14.384 21.9798 15.5573 21.9241C16.7305 21.8684 17.5254 21.681 18.2246 21.4078C18.9477 21.1248 19.5609 20.7478 20.1705 20.1353C20.7801 19.5228 21.1554 18.909 21.4351 18.1843C21.7061 17.4847 21.8902 16.6846 21.9411 15.5146C21.9923 14.3405 22.0044 13.9656 21.9987 10.9788C21.993 7.99212 21.9796 7.61768 21.9239 6.44463C21.8682 5.27159 21.6819 4.47497 21.4076 3.77558C21.1249 3.05244 20.7475 2.44018 20.1355 1.82968C19.5235 1.21918 18.9092 0.844074 18.1847 0.565113C17.4847 0.294292 16.685 0.109712 15.5141 0.0591116C14.3433 0.0085114 13.9664 -0.00446864 10.979 0.00125138C7.9916 0.0069714 7.6176 0.0197314 6.44432 0.0769316ZM6.5728 19.9624C5.50029 19.9157 4.91795 19.7375 4.52986 19.5884C4.01594 19.3904 3.64986 19.151 3.26309 18.768C2.87633 18.385 2.63872 18.0176 2.43808 17.5047C2.28738 17.1167 2.10588 16.535 2.05572 15.4625C2.00116 14.3033 1.98972 13.9552 1.98334 11.0184C1.97696 8.08166 1.98818 7.73406 2.039 6.57443C2.08476 5.50281 2.26406 4.91981 2.413 4.53195C2.611 4.01737 2.84949 3.65194 3.23339 3.2654C3.61729 2.87886 3.9836 2.64082 4.49686 2.44018C4.88451 2.28882 5.46619 2.10886 6.53826 2.05782C7.69834 2.00282 8.04594 1.99182 10.9823 1.98544C13.9187 1.97906 14.2672 1.99006 15.4277 2.0411C16.4993 2.08774 17.0825 2.26528 17.47 2.4151C17.9841 2.6131 18.35 2.85092 18.7365 3.23548C19.1231 3.62004 19.3613 3.98503 19.562 4.49939C19.7135 4.88593 19.8935 5.46739 19.9441 6.54011C19.9993 7.70018 20.0119 8.048 20.0171 10.9841C20.0224 13.9203 20.0121 14.269 19.9613 15.4281C19.9144 16.5006 19.7366 17.0832 19.5873 17.4717C19.3893 17.9854 19.1506 18.3517 18.7664 18.7381C18.3823 19.1244 18.0164 19.3624 17.503 19.5631C17.1158 19.7142 16.5334 19.8946 15.4622 19.9456C14.3021 20.0002 13.9545 20.0116 11.0171 20.018C8.0796 20.0244 7.73288 20.0125 6.5728 19.9624ZM15.5403 5.12089C15.5408 5.38198 15.6186 5.63708 15.764 5.85392C15.9095 6.07076 16.1159 6.2396 16.3573 6.33909C16.5987 6.43859 16.8642 6.46426 17.1202 6.41286C17.3762 6.36147 17.6111 6.23532 17.7954 6.05036C17.9797 5.8654 18.105 5.62995 18.1555 5.37378C18.2059 5.11761 18.1793 4.85223 18.0789 4.61121C17.9785 4.37018 17.8089 4.16434 17.5915 4.01971C17.3742 3.87508 17.1188 3.79816 16.8577 3.79868C16.5077 3.79938 16.1723 3.93907 15.9252 4.18702C15.6782 4.43496 15.5397 4.77088 15.5403 5.12089ZM5.35201 11.011C5.35817 14.1306 7.89172 16.6538 11.0107 16.6478C14.1297 16.6419 16.6546 14.1086 16.6487 10.989C16.6427 7.86936 14.1085 5.34551 10.9891 5.35167C7.86972 5.35783 5.34607 7.8918 5.35201 11.011ZM7.33335 11.007C7.33192 10.2818 7.54557 9.57244 7.94728 8.96865C8.349 8.36486 8.92074 7.89376 9.59021 7.6149C10.2597 7.33605 10.9968 7.26198 11.7084 7.40205C12.4199 7.54213 13.074 7.89005 13.5878 8.40184C14.1016 8.91363 14.4521 9.56629 14.595 10.2773C14.7379 10.9883 14.6668 11.7257 14.3906 12.3962C14.1144 13.0668 13.6455 13.6404 13.0433 14.0445C12.4411 14.4486 11.7326 14.6651 11.0074 14.6665C10.5258 14.6675 10.0488 14.5737 9.60355 14.3903C9.15829 14.2069 8.75351 13.9376 8.41233 13.5978C8.07115 13.258 7.80026 12.8543 7.61513 12.4097C7.43 11.9652 7.33425 11.4886 7.33335 11.007Z" fill="currentColor"></path></svg></div></a></div></div></div></div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div class="w-dyn-empty"><div>No items found.</div></div>
+                          )}
+                        </div>
+                      </div>
+                      <div class="authors-card-loop">
+                        <div class="authors-loop-collection w-dyn-list">
+                          {authors.length > 0 ? (
+                            <div role="list" class="authors-loop-list w-dyn-items">
+                              {authors.map((a) => (
+                                <div role="listitem" class="authors-card-item w-dyn-item"><div data-w-id="727da2a3-0f95-b658-0e79-357070303af5" class="author-card"><a href={`/authors/${a.slug}`} class="author-card-content w-inline-block"><img src={a.image?.src} srcset={a.image?.srcset} sizes={a.image?.sizes} width="575" style="filter:saturate(0%)" alt="Team Card Image" loading="lazy" class="author-card-image"></a><div style="-webkit-transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 130%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="author-info-card"><div class="author-info-block"><div class="author-card-header">{a.name}</div><div class="paragraph-sm opacity-70">{a.designation}</div></div><div class="author-community-block"><a href={a.socials.linkedin ?? '#'} target="_blank" class="author-community-link w-inline-block"><div aria-label="team-community-icon" class="author-community-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.0387 11.1304V18.5963H6.87109V5.50541H10.8342V7.90882H10.979C11.2688 7.10769 11.7631 6.47985 12.462 6.0253C13.1609 5.56507 13.9933 5.33496 14.9592 5.33496C15.8796 5.33496 16.6779 5.54235 17.354 5.95712C18.0359 6.36621 18.5643 6.94007 18.9393 7.67871C19.32 8.41167 19.5075 9.26962 19.5018 10.2526V18.5963H15.3342V11.0708C15.3398 10.3435 15.1552 9.7753 14.7802 9.36621C14.4109 8.95712 13.8967 8.75257 13.2376 8.75257C12.8001 8.75257 12.4137 8.84917 12.0785 9.04235C11.7489 9.22985 11.4933 9.49973 11.3114 9.85201C11.1353 10.2043 11.0444 10.6304 11.0387 11.1304Z" fill="currentColor"></path><path d="M0.0511364 18.5966V5.50568H4.21875V18.5966H0.0511364ZM2.1392 3.98011C1.55398 3.98011 1.05114 3.78693 0.630682 3.40057C0.210227 3.00852 0 2.53693 0 1.9858C0 1.44034 0.210227 0.974432 0.630682 0.588069C1.05114 0.196023 1.55398 0 2.1392 0C2.73011 0 3.23295 0.196023 3.64773 0.588069C4.06818 0.974432 4.27841 1.44034 4.27841 1.9858C4.27841 2.53693 4.06818 3.00852 3.64773 3.40057C3.23295 3.78693 2.73011 3.98011 2.1392 3.98011Z" fill="currentColor"></path></svg></div></a><a href={a.socials.instagram ?? '#'} target="_blank" class="author-community-link w-inline-block"><div aria-label="team-community-icon" class="author-community-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.44432 0.0769316C5.27391 0.132152 4.47464 0.318933 3.77592 0.593493C3.05277 0.875314 2.43984 1.2535 1.83 1.86554C1.22015 2.47758 0.844606 3.09094 0.564764 3.81518C0.293941 4.51545 0.110459 5.31537 0.0587584 6.48643C0.00705792 7.6575 -0.00438221 8.03392 0.00133785 11.0211C0.00705791 14.0083 0.020258 14.3827 0.0770186 15.5562C0.132899 16.7264 0.319021 17.5254 0.593584 18.2244C0.875847 18.9475 1.25359 19.5602 1.86586 20.1703C2.47812 20.7803 3.09105 21.155 3.81706 21.4353C4.51666 21.7056 5.31681 21.89 6.48766 21.9413C7.65852 21.9925 8.03538 22.0044 11.0217 21.9987C14.008 21.993 14.384 21.9798 15.5573 21.9241C16.7305 21.8684 17.5254 21.681 18.2246 21.4078C18.9477 21.1248 19.5609 20.7478 20.1705 20.1353C20.7801 19.5228 21.1554 18.909 21.4351 18.1843C21.7061 17.4847 21.8902 16.6846 21.9411 15.5146C21.9923 14.3405 22.0044 13.9656 21.9987 10.9788C21.993 7.99212 21.9796 7.61768 21.9239 6.44463C21.8682 5.27159 21.6819 4.47497 21.4076 3.77558C21.1249 3.05244 20.7475 2.44018 20.1355 1.82968C19.5235 1.21918 18.9092 0.844074 18.1847 0.565113C17.4847 0.294292 16.685 0.109712 15.5141 0.0591116C14.3433 0.0085114 13.9664 -0.00446864 10.979 0.00125138C7.9916 0.0069714 7.6176 0.0197314 6.44432 0.0769316ZM6.5728 19.9624C5.50029 19.9157 4.91795 19.7375 4.52986 19.5884C4.01594 19.3904 3.64986 19.151 3.26309 18.768C2.87633 18.385 2.63872 18.0176 2.43808 17.5047C2.28738 17.1167 2.10588 16.535 2.05572 15.4625C2.00116 14.3033 1.98972 13.9552 1.98334 11.0184C1.97696 8.08166 1.98818 7.73406 2.039 6.57443C2.08476 5.50281 2.26406 4.91981 2.413 4.53195C2.611 4.01737 2.84949 3.65194 3.23339 3.2654C3.61729 2.87886 3.9836 2.64082 4.49686 2.44018C4.88451 2.28882 5.46619 2.10886 6.53826 2.05782C7.69834 2.00282 8.04594 1.99182 10.9823 1.98544C13.9187 1.97906 14.2672 1.99006 15.4277 2.0411C16.4993 2.08774 17.0825 2.26528 17.47 2.4151C17.9841 2.6131 18.35 2.85092 18.7365 3.23548C19.1231 3.62004 19.3613 3.98503 19.562 4.49939C19.7135 4.88593 19.8935 5.46739 19.9441 6.54011C19.9993 7.70018 20.0119 8.048 20.0171 10.9841C20.0224 13.9203 20.0121 14.269 19.9613 15.4281C19.9144 16.5006 19.7366 17.0832 19.5873 17.4717C19.3893 17.9854 19.1506 18.3517 18.7664 18.7381C18.3823 19.1244 18.0164 19.3624 17.503 19.5631C17.1158 19.7142 16.5334 19.8946 15.4622 19.9456C14.3021 20.0002 13.9545 20.0116 11.0171 20.018C8.0796 20.0244 7.73288 20.0125 6.5728 19.9624ZM15.5403 5.12089C15.5408 5.38198 15.6186 5.63708 15.764 5.85392C15.9095 6.07076 16.1159 6.2396 16.3573 6.33909C16.5987 6.43859 16.8642 6.46426 17.1202 6.41286C17.3762 6.36147 17.6111 6.23532 17.7954 6.05036C17.9797 5.8654 18.105 5.62995 18.1555 5.37378C18.2059 5.11761 18.1793 4.85223 18.0789 4.61121C17.9785 4.37018 17.8089 4.16434 17.5915 4.01971C17.3742 3.87508 17.1188 3.79816 16.8577 3.79868C16.5077 3.79938 16.1723 3.93907 15.9252 4.18702C15.6782 4.43496 15.5397 4.77088 15.5403 5.12089ZM5.35201 11.011C5.35817 14.1306 7.89172 16.6538 11.0107 16.6478C14.1297 16.6419 16.6546 14.1086 16.6487 10.989C16.6427 7.86936 14.1085 5.34551 10.9891 5.35167C7.86972 5.35783 5.34607 7.8918 5.35201 11.011ZM7.33335 11.007C7.33192 10.2818 7.54557 9.57244 7.94728 8.96865C8.349 8.36486 8.92074 7.89376 9.59021 7.6149C10.2597 7.33605 10.9968 7.26198 11.7084 7.40205C12.4199 7.54213 13.074 7.89005 13.5878 8.40184C14.1016 8.91363 14.4521 9.56629 14.595 10.2773C14.7379 10.9883 14.6668 11.7257 14.3906 12.3962C14.1144 13.0668 13.6455 13.6404 13.0433 14.0445C12.4411 14.4486 11.7326 14.6651 11.0074 14.6665C10.5258 14.6675 10.0488 14.5737 9.60355 14.3903C9.15829 14.2069 8.75351 13.9376 8.41233 13.5978C8.07115 13.258 7.80026 12.8543 7.61513 12.4097C7.43 11.9652 7.33425 11.4886 7.33335 11.007Z" fill="currentColor"></path></svg></div></a></div></div></div></div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div class="w-dyn-empty"><div>No items found.</div></div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="latest-blogs-section">
+                  <div class="w-layout-blockcontainer main-container w-container">
+                    <div class="latest-blogs-content">
+                      <div class="section-header-block flex-space-between center">
+                        <div class="header-block">
+                          <h2 class="section-header">Latest from Olipy</h2>
+                        </div>
+                        <div class="button-block">
+                          <a data-wf--primary-button--variant="light" data-w-id="f1820c54-2734-3b43-82a4-5ee381f476dd" href="/blogs" class="primary-button w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3 w-inline-block">
+                            <div class="div-hide w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3">
+                              <div class="button-text">View All Blogs</div>
+                              <div class="button-text-animate">View All Blogs</div>
+                            </div>
+                            <div class="button-bg w-variant-710fb7d4-ed85-a47b-5765-1e7a342090a3"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="blog-latest-cms-wrapper">
+                        <div class="preview-latest-collection w-dyn-list">
+                          {preview.length > 0 ? (
+                            <div role="list" class="preview-latest-list w-dyn-items">
+                              {preview.map((p) => (
+                                <div role="listitem" class="preview-latest-item w-dyn-item"><div class="blog-card"><div class="blog-card-content"><div class="blog-image-block large"><img src={p.image?.src} srcset={p.image?.srcset} sizes={p.image?.sizes} loading="lazy" alt={p.image?.alt ?? ''} class="blog-image"></div><div class="blog-text-content"><div class="blog-info-block"><div class="paragraph-sm opacity-70">{p.category?.name}</div><div class="blog-card-circle w-embed"><svg width="100%" height="100%" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="3" r="3" fill="currentColor"></circle></svg></div><div class="paragraph-sm opacity-70">{p.readTime}</div></div><div class="blog-header-block"><a href={`/blogs/${p.slug}`} class="link-header w-inline-block"><div aria-label="header-block" class="header-block width-26rem"><h3 class="header-sm">{p.title}</h3></div></a><a href={`/blogs/${p.slug}`} class="blog-link-block w-inline-block"><div class="link-text opacity-70">Read article</div><div aria-label="link-arrow" class="link-arrow w-embed"><svg width="100%" height="100%" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99817 0.322144C7.99817 0.322144 9.92347 3.24721 11.4974 4.8211C13.0713 6.39499 15.9963 8.3203 15.9963 8.3203M15.9963 8.3203H1.67014e-05M15.9963 8.3203C15.9963 8.3203 13.0713 10.2456 11.4974 11.8195C9.92347 13.3934 7.99817 16.3184 7.99817 16.3184" stroke="currentColor" stroke-width="1.17188"></path></svg></div><div class="link-liner"></div></a></div></div></div></div></div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div class="w-dyn-empty"><div>No items found.</div></div>
+                          )}
+                        </div>
+                        <div class="blog-latest-collection w-dyn-list">
+                          {latest.length > 0 ? (
+                            <div role="list" class="blog-latest-list w-dyn-items">
+                              {latest.map((p) => (
+                                <div role="listitem" class="blog-latest-item w-dyn-item"><a href={`/blogs/${p.slug}`} class="blog-latest-card w-inline-block"><div class="blog-latest-content"><div class="blog-latest-text-content"><div class="latest-blog-info"><div class="paragraph-sm opacity-70">{p.category?.name}</div><div aria-label="blog-card-circle" class="blog-card-circle w-embed"><svg width="100%" height="100%" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="3" r="3" fill="currentColor"></circle></svg></div><div class="paragraph-sm opacity-70">{p.readTime}</div></div><div class="header-block width-28rem"><h3 class="header-sm">{p.title}</h3></div></div><div class="arrow-link-block"><div aria-label="blog-arrow-icon" class="blog-arrow-icon w-embed"><svg width="100%" height="100%" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99817 0.322266C7.99817 0.322266 9.92347 3.24734 11.4974 4.82123C13.0713 6.39512 15.9963 8.32042 15.9963 8.32042M15.9963 8.32042H1.67014e-05M15.9963 8.32042C15.9963 8.32042 13.0713 10.2457 11.4974 11.8196C9.92347 13.3935 7.99817 16.3186 7.99817 16.3186" stroke="currentColor" stroke-width="1.17188"></path></svg></div></div></div></a></div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div class="w-dyn-empty"><div>No items found.</div></div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+  <script is:inline slot="scripts">
+    // Counts .counter-number elements (the preloader percentage) up from 0.
+    document.querySelectorAll('.counter-number').forEach(function (counter) {
+      var targetValue = parseInt(counter.innerText, 10);
+      counter.innerText = '0';
+      gsap.to(counter, {
+        innerText: targetValue,
+        duration: 2.6,
+        snap: { innerText: 1 },
+        scrollTrigger: { trigger: counter, start: 'top 80%' },
+      });
+    });
+  </script>
+</BaseLayout>

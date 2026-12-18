@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { GetStaticPaths } from 'astro';
+import { getContent, postsByCategory, type Category, type BlogPost } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const { posts, categories } = await getContent();
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category, posts: postsByCategory(posts, category.slug) } }));
+}) satisfies GetStaticPaths;
+
+const { category, posts } = Astro.props as { category: Category; posts: BlogPost[] };
+---
+
+<BaseLayout title={`${category.name} || Olipy Astro Theme`} description={category.description || undefined} ixPage="699cf0d58b9b4723548e4151">
+    <section class="blog-catagory-section">
+        <div class="w-layout-blockcontainer main-container w-container">
+          <div class="blog-catagory-contents">
+            <div class="section-header-block flex-horizontal-center">
+              <div class="header-block">
+                <h1 class="display-header">{category.name}</h1>
+              </div>
+              <div class="summery-block top-margin">
+                <p class="paragraph-text opacity-70">{category.description}</p>
+              </div>
+            </div>
+            <div class="catagoris-details-collection w-dyn-list">
+              {posts.length > 0 ? (
+                <div role="list" class="catagoris-details-list w-dyn-items">
+                  {posts.map((p) => (
+                    <div role="listitem" class="catagories-details-item w-dyn-item"><div class="blog-card"><div class="blog-card-content"><a href={`/blogs/${p.slug}`} class="blog-image-block w-inline-block"><img src={p.image?.src} srcset={p.image?.srcset} sizes={p.image?.sizes} loading="lazy" alt={p.image?.alt ?? ''} class="blog-image"></a><div class="blog-text-content"><div class="blog-info-block"><div class="paragraph-sm opacity-70">{p.category?.name}</div><div class="blog-card-circle w-embed"><svg width="100%" height="100%" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="3" cy="3" r="3" fill="currentColor"></circle></svg></div><div class="paragraph-sm opacity-70">{p.readTime}</div></div><div class="blog-header-block"><a href={`/blogs/${p.slug}`} class="link-header w-inline-block"><div class="header-block width-26rem"><h3 class="header-sm">{p.title}</h3></div></a><a href={`/blogs/${p.slug}`} class="blog-link-block w-inline-block"><div class="link-text opacity-70">Read Article</div><div aria-label="link-arrow" class="link-arrow w-embed"><svg width="100%" height="100%" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99817 0.322144C7.99817 0.322144 9.92347 3.24721 11.4974 4.8211C13.0713 6.39499 15.9963 8.3203 15.9963 8.3203M15.9963 8.3203H1.67014e-05M15.9963 8.3203C15.9963 8.3203 13.0713 10.2456 11.4974 11.8195C9.92347 13.3934 7.99817 16.3184 7.99817 16.3184" stroke="currentColor" stroke-width="1.17188"></path></svg></div><div class="link-liner"></div></a></div></div></div></div></div>
+                  ))}
+                </div>
+              ) : (
+                <div class="w-dyn-empty"><div>No items found.</div></div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+</BaseLayout>

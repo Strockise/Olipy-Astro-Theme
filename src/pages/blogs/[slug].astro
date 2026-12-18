@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { GetStaticPaths } from 'astro';
+import { getContent, type BlogPost, type Author } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const { posts, authors } = await getContent();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, author: authors.find((a) => a.slug === post.authorSlug) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, author } = Astro.props as { post: BlogPost; author?: Author };
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={`${post.title} || Olipy Astro Theme`} description={post.summary || undefined} image={post.image?.src} ixPage="699cf1566775a2d99529c372" mainClass="main">
+    <section class="blog-details-section">
+        <div class="w-layout-blockcontainer main-container w-container">
+          <div class="blog-details-contents">
+            <div class="section-header-block">
+              <div class="header-block width-56rem">
+                <h1 class="display-header">{post.title}</h1>
+              </div>
+            </div>
+            <div data-w-id="bfe7f09d-e9c9-ecf2-f9bf-b05e68db1d0a" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-details-image-block"><img src={post.image?.src} srcset={post.image?.srcset} sizes={post.image?.sizes} loading="lazy" width="888" alt={post.image?.alt ?? ''} class="blog-details-image"></div>
+            <div class="blog-details-main">
+              <div data-w-id="dd4f3e6e-a739-17da-ceed-6db21807ce09" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-info-card">
+                <div class="blog-info-card-content">
+                  <div class="blog-info-card-item">
+                    <div class="paragraph-sm opacity-70">Author:</div>
+                    <div class="paragraph-large">{author?.name}</div>
+                  </div>
+                  <div class="blog-info-card-item">
+                    <div class="paragraph-sm opacity-70">Published:</div>
+                    <div class="paragraph-large">{formatDate(post.publishedDate)}</div>
+                  </div>
+                  <div class="blog-info-card-item">
+                    <div class="paragraph-sm opacity-70">Category:</div>
+                    <div class="paragraph-large">{post.category?.name}</div>
+                  </div>
+                  <div class="blog-info-card-item">
+                    <div class="paragraph-sm opacity-70">Reading Time:</div>
+                    <div class="paragraph-large">{post.readTime}</div>
+                  </div>
+                </div>
+              </div>
+              <div data-w-id="bc4a2f4e-aa7b-f9c3-a79d-bd601d47b594" style="-webkit-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 10%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="blog-rich-text w-richtext" set:html={post.content}></div>
+            </div>
+          </div>
+        </div>
+      </section>
+</BaseLayout>
