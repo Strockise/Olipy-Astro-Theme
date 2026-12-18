@@ -2,6 +2,8 @@
 
 Olipy is a clean, editorial blog and magazine theme for Astro, built for writers and creators. Blog posts, authors and categories are managed in [Strapi](https://strapi.io), and the site works out of the box with bundled demo content.
 
+**Live demo:** https://olipy-astro-theme.vercel.app
+
 ## Features
 
 - Home page with trending posts, popular categories, a writers carousel and the latest posts
