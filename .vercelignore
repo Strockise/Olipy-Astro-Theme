@@ -1,0 +1,14 @@
+# Keep local-only files out of CLI uploads (Vercel CLI does not read .gitignore).
+.env
+.env.*
+!.env.example
+.vercel
+.astro
+dist
+node_modules
+strapi/.env
+strapi/.tmp
+strapi/dist
+strapi/node_modules
+strapi/.strapi
+strapi/public/uploads
